@@ -47,5 +47,6 @@ Hallinnan salasana: `ADMIN_PASSWORD` luo ensimmäisessä käynnistyksessä hashi
 
 ## Lisenssit
 
+- Koodi: MIT, ks. `LICENSE`.
 - Fontit: SIL Open Font License 1.1, ks. `app/static/ulkoasu/fontit/OFL.txt`.
-- Muu sisältö: kaikki oikeudet pidätetään, ellei repossa ole erillistä LICENSE-tiedostoa.
+- Piirustussarja-tyylitiedosto `app/static/ulkoasu/ulkoasu.css`: kaikki oikeudet pidätetään (ei MIT).
