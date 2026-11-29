@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="hallinta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#edf0ee" />
+  <title>Palaute – hallinta</title>
+  <link rel="preload" href="/static/ulkoasu/fontit/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/static/ulkoasu/ulkoasu.css?v=1.1.1" />
+  <link rel="stylesheet" href="/static/feedback.css?v=20261129b" />
+</head>
+<body class="ps fb fb-admin">
+  <header class="ps-ylapalkki fb-ylapalkki">
+    <div class="ps-kehys ps-ylapalkki-sisus">
+      <a class="ps-logo" href="/admin" aria-label="Palaute, hallinta">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16" /><path d="M11 28v-9h10v9" /></svg>
+        <span data-i18n="brand">Palaute</span><span class="osio" data-i18n="admin">Hallinta</span>
+      </a>
+      <div class="fb-oikea">
+        <div class="fb-kielet" id="lang-switch" role="group" aria-label="Kieli"></div>
+        <button id="logout-btn" type="button" class="ps-nappi ps-nappi--pieni hidden" data-i18n="logout"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ps-kehys fb-sisus">
+    <section id="view-login" class="fb-arkki fb-kapea" aria-labelledby="login-title">
+      <h1 id="login-title" class="fb-otsikko" data-i18n="login"></h1>
+      <form id="login-form" class="ps-lomake fb-lomake">
+        <div class="ps-kentta">
+          <label for="password" data-i18n="password"></label>
+          <input id="password" type="password" class="ps-syote" autocomplete="current-password" />
+        </div>
+        <button id="login-btn" type="submit" class="ps-nappi ps-nappi--ensisijainen" data-i18n="login"></button>
+      </form>
+      <div id="login-error" class="ps-ilmoitus ps-ilmoitus--virhe fb-ilmoitus alla hidden" role="alert"></div>
+    </section>
+
+    <div id="view-dash" class="hidden fb-hallinta">
+      <!-- 1. Tunnusluvut -->
+      <section class="fb-paneeli" aria-labelledby="dash-title">
+        <div class="fb-paneeli-otsikko">
+          <h1 id="dash-title" class="fb-h1" data-i18n="dashboard"></h1>
+          <button id="publish-copy-btn" type="button" class="ps-nappi ps-nappi--pieni" data-i18n="publishCopy"></button>
+        </div>
+        <p id="publish-msg" class="ps-tila ps-tila--onnistui fb-viesti hidden"></p>
+
+        <dl class="ps-luvut">
+          <div><dt data-i18n="npsScore"></dt><dd id="nps-score">–</dd><span id="nps-breakdown" class="muutos"></span></div>
+          <div><dt data-i18n="responses"></dt><dd id="resp-count">–</dd></div>
+          <div><dt data-i18n="invitesSent"></dt><dd id="inv-count">–</dd></div>
+        </dl>
+
+        <div class="fb-kaksi">
+          <div>
+            <h2 class="fb-h2" data-i18n="roleShare"></h2>
+            <div id="role-bars" class="fb-palkit"></div>
+          </div>
+          <div>
+            <h2 class="fb-h2" data-i18n="qualityWords"></h2>
+            <div id="strength-bars" class="fb-palkit"></div>
+          </div>
+        </div>
+
+        <details class="fb-avattava">
+          <summary data-i18n="targetShare"></summary>
+          <div id="target-bars" class="fb-palkit"></div>
+        </details>
+      </section>
+
+      <!-- 2. Avoimet palautteet -->
+      <section class="fb-paneeli" aria-labelledby="open-title">
+        <div class="fb-paneeli-otsikko">
+          <h2 id="open-title" class="fb-h2" data-i18n="openFeedback"></h2>
+          <div class="ps-napit">
+            <button id="copy-comments-btn" type="button" class="ps-nappi ps-nappi--pieni" data-i18n="copyForAi"></button>
+            <button id="toggle-comments-btn" type="button" class="ps-nappi ps-nappi--pieni" data-i18n="expandList"></button>
+          </div>
+        </div>
+        <p id="copy-comments-msg" class="ps-tila ps-tila--onnistui fb-viesti hidden"></p>
+        <p id="open-feedback-empty" class="ps-pieni hidden" data-i18n="noOpenFeedback"></p>
+        <textarea id="comments-export" class="ps-tekstialue fb-vienti hidden" readonly rows="8"></textarea>
+        <div id="responses-list" class="fb-vastaukset rajattu"></div>
+        <p id="responses-more" class="ps-pieni hidden"></p>
+      </section>
+
+      <!-- 3. Kutsu ja asetukset -->
+      <div class="fb-kaksi">
+        <section class="fb-paneeli" aria-labelledby="invite-title">
+          <h2 id="invite-title" class="fb-h2" data-i18n="invite"></h2>
+          <div class="ps-lomake fb-lomake">
+            <div class="ps-kentta">
+              <label for="invite-emails" data-i18n="emailsBulk"></label>
+              <textarea id="invite-emails" class="ps-tekstialue" rows="4" placeholder='Nimi &lt;nimi@firma.fi&gt;; "Toinen" &lt;toinen@firma.fi&gt;'></textarea>
+            </div>
+            <div class="ps-kentta">
+              <label for="invite-target" data-i18n="inviteTarget"></label>
+              <select id="invite-target" class="ps-valinta"></select>
+            </div>
+            <div class="ps-kentta fb-kieli-kentta">
+              <label for="invite-lang" data-i18n="lang"></label>
+              <select id="invite-lang" class="ps-valinta">
+                <option value="fi">FI</option>
+                <option value="se">SV</option>
+                <option value="en">EN</option>
+              </select>
+            </div>
+            <button id="invite-btn" type="button" class="ps-nappi ps-nappi--ensisijainen" data-i18n="send"></button>
+          </div>
+          <p id="invite-msg" class="ps-tila ps-tila--onnistui fb-viesti hidden"></p>
+          <div id="invite-error" class="ps-ilmoitus ps-ilmoitus--virhe fb-ilmoitus alla hidden" role="alert"></div>
+        </section>
+
+        <section class="fb-paneeli" aria-labelledby="settings-title">
+          <h2 id="settings-title" class="fb-h2" data-i18n="settings"></h2>
+          <label class="ps-valintaruutu fb-asetus">
+            <input id="public-toggle" type="checkbox" />
+            <span data-i18n="publicToggle"></span>
+          </label>
+          <button id="save-settings" type="button" class="ps-nappi" data-i18n="save"></button>
+          <p id="settings-msg" class="ps-tila ps-tila--onnistui fb-viesti hidden"></p>
+        </section>
+      </div>
+
+      <!-- 4. Kutsut -->
+      <section class="fb-paneeli" aria-labelledby="inv-title">
+        <h2 id="inv-title" class="fb-h2" data-i18n="invitations"></h2>
+        <div class="ps-taulukko-alue">
+          <table class="ps-taulukko">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col" data-i18n="status">Tila</th>
+                <th scope="col" data-i18n="reminders">Muistutukset</th>
+                <th scope="col" data-i18n="created">Luotu</th>
+              </tr>
+            </thead>
+            <tbody id="inv-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Sähköpostipohjat -->
+      <section class="fb-paneeli" aria-labelledby="tpl-title">
+        <h2 id="tpl-title" class="fb-h2" data-i18n="templates"></h2>
+        <p class="ps-pieni"><span data-i18n="placeholders">Paikkamerkit</span>: <code>{{link}}</code> <code>{{pin}}</code></p>
+        <p class="ps-pieni" data-i18n="templatesPersistNote"></p>
+        <div id="template-fields" class="fb-pohjat"></div>
+        <button id="save-templates" type="button" class="ps-nappi ps-nappi--ensisijainen" data-i18n="save"></button>
+        <p id="templates-msg" class="ps-tila ps-tila--onnistui fb-viesti hidden"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/i18n.js?v=20261129b"></script>
+  <script src="/static/admin.js?v=20261129b"></script>
+</body>
+</html>

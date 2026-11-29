@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fi" data-theme="sivusto">
+<head>
+<meta charset="utf-8">
+<title>Palaute – kiitos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ulkoasu/ulkoasu.css">
+<link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#edf0ee}
+</style>
+</helmet>
+<div class="ps fb {{tila}}" data-theme="sivusto" style="width: 390px; min-height: 1320px;">
+  <header class="ps-ylapalkki fb-ylapalkki">
+    <div class="ps-kehys ps-ylapalkki-sisus">
+      <a class="ps-logo" href="#" aria-label="Palaute, alkuun">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16"></path><path d="M11 28v-9h10v9"></path></svg>
+        <span>Palaute</span>
+      </a>
+      <div class="fb-kielet" role="group" aria-label="Kieli">
+        <button type="button" aria-pressed="true">FI</button>
+        <button type="button" aria-pressed="false">SV</button>
+        <button type="button" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <div class="ps-mittanauha fb-mittanauha" aria-hidden="true"></div>
+
+  <main class="ps-kehys fb-sisus">
+    <section class="fb-arkki" aria-labelledby="otsikko">
+      <h1 id="otsikko" class="fb-otsikko">Kiitos palautteesta</h1>
+      <p class="fb-johdanto">Vastauksesi on tallennettu.</p>
+      <p class="ps-tila ps-tila--onnistui" style="margin: 0;">Tallennettu</p>
+
+      <hr class="fb-erotin">
+
+      <h2 class="fb-h2">Jatketaan LinkedInissä</h2>
+      <p class="fb-teksti">Lähetä yhteydenottopyyntö, niin jatketaan keskustelua siellä.</p>
+      <a class="ps-nappi" href="#" style="width: 100%;">Avaa LinkedIn-profiili</a>
+
+      <hr class="fb-erotin">
+
+      <h2 class="fb-h2">Julkinen yhteenveto</h2>
+      <p class="ps-pieni" style="margin: 0 0 14px;">Esimerkkiluvut. Oikeat luvut tulevat palvelimelta.</p>
+      <dl class="ps-luvut" style="margin: 0;">
+        <div><dt>NPS</dt><dd>[NPS]</dd></div>
+        <div><dt>Vastauksia</dt><dd>[MÄÄRÄ]</dd></div>
+      </dl>
+
+      <h3 class="ps-seloste" style="font-size: 14px; margin: 24px 0 0;">Useimmin mainitut vahvuudet</h3>
+      <div class="fb-palkit">
+        <div class="fb-palkki karki">
+          <div class="rivi"><b>Talous- ja/tai hankeosaaja</b><span class="maara">[n]</span></div>
+          <div class="ura"><div class="tayte" style="width: 100%;"></div></div>
+        </div>
+        <div class="fb-palkki">
+          <div class="rivi"><span>Aktiivinen &amp; aloitteellinen</span><span class="maara">[n]</span></div>
+          <div class="ura"><div class="tayte" style="width: 78%;"></div></div>
+        </div>
+        <div class="fb-palkki">
+          <div class="rivi"><span>Selkeä viestijä</span><span class="maara">[n]</span></div>
+          <div class="ura"><div class="tayte" style="width: 56%;"></div></div>
+        </div>
+        <div class="fb-palkki">
+          <div class="rivi"><span>Ratkaisukeskeinen</span><span class="maara">[n]</span></div>
+          <div class="ura"><div class="tayte" style="width: 34%;"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ps-kehys fb-ala">Palautteen kerää Sami Kuivalainen. <a href="#">samikuivalainen.fi</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keltainen":{"editor":"enum","options":["hillitty","normaali"],"default":"hillitty"},"$preview":{"width":390,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tila: (this.props.keltainen ?? 'hillitty') === 'hillitty' ? 'hillitty' : '' };
+  }
+}
+</script>
+</body>
+</html>

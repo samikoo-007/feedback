@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fi" data-theme="sivusto">
+<head>
+<meta charset="utf-8">
+<title>Palaute – kutsun avaus</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ulkoasu/ulkoasu.css">
+<link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#edf0ee}
+</style>
+</helmet>
+<div class="ps fb {{tila}}" data-theme="sivusto" style="width: 390px; min-height: 844px;">
+  <header class="ps-ylapalkki fb-ylapalkki">
+    <div class="ps-kehys ps-ylapalkki-sisus">
+      <a class="ps-logo" href="#" aria-label="Palaute, alkuun">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16"></path><path d="M11 28v-9h10v9"></path></svg>
+        <span>Palaute</span>
+      </a>
+      <div class="fb-kielet" role="group" aria-label="Kieli">
+        <button type="button" aria-pressed="true">FI</button>
+        <button type="button" aria-pressed="false">SV</button>
+        <button type="button" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <div class="ps-mittanauha fb-mittanauha" aria-hidden="true"></div>
+
+  <main class="ps-kehys fb-sisus">
+    <section class="fb-arkki" aria-labelledby="otsikko">
+      <h1 id="otsikko" class="fb-otsikko">Avaa kutsu</h1>
+      <p class="fb-johdanto">Avaa sähköpostin linkki tai kirjoita kutsutunniste ja PIN-koodi. Molemmat ovat kutsuviestissä.</p>
+
+      <div class="ps-ilmoitus ps-ilmoitus--virhe" role="alert" style="margin-bottom: 20px;">
+        <span aria-hidden="true">!</span>
+        <span>PIN-koodi ei täsmää. Tarkista neljä numeroa kutsuviestistä.</span>
+        <span></span>
+      </div>
+
+      <form class="ps-lomake" style="max-width: none;">
+        <div class="ps-kentta">
+          <label for="tunniste">Kutsutunniste</label>
+          <input id="tunniste" class="ps-syote" autocomplete="off" value="k7Qm2xR9">
+        </div>
+        <div class="ps-kentta" data-virhe="">
+          <label for="pin">PIN-koodi</label>
+          <input id="pin" class="ps-syote" inputmode="numeric" maxlength="4" autocomplete="off" value="4821" style="max-width: 160px; letter-spacing: .3em; font-variant-numeric: tabular-nums;">
+          <span class="apu">Neljä numeroa</span>
+        </div>
+        <button type="button" class="ps-nappi ps-nappi--ensisijainen" style="width: 100%;">Avaa lomake</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="ps-kehys fb-ala">Palautteen kerää Sami Kuivalainen. <a href="#">samikuivalainen.fi</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keltainen":{"editor":"enum","options":["hillitty","normaali"],"default":"hillitty"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tila: (this.props.keltainen ?? 'hillitty') === 'hillitty' ? 'hillitty' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+/* Piirustussarja 1.1.1 – generoitu tokens.json-tiedostosta. Älä muokkaa käsin. */
+@font-face {
+  font-family: "Archivo";
+  src: url("fontit/Archivo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("fontit/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("fontit/SourceSerif4-Italic-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root, [data-theme="sivusto"] {
+  --paperi: #edf0ee;
+  --paperi-2: #e2e7e4;
+  --valkoinen: #ffffff;
+  --tussi: #14263a;
+  --tussi-2: #1d3550;
+  --betoni: #5f6c74;
+  --viiva: #b4c0c6;
+  --sininen: #2b5d86;
+  --sininen-vaalea: #9cc3e4;
+  --onnistui: #1f7a4d;
+  --onnistui-pohja: #e3f2ea;
+  --varoitus: #8a5a00;
+  --varoitus-pohja: #fbefc8;
+  --virhe: #b3261e;
+  --virhe-pohja: #fbe6e4;
+  --korostus: #f2c230;
+  --korostus-tumma: #a87d00;
+  --korostus-hehku: #f2c23066;
+  --tila-1: 4px;
+  --tila-2: 8px;
+  --tila-3: 12px;
+  --tila-4: 16px;
+  --tila-6: 24px;
+  --tila-8: 32px;
+  --tila-12: 48px;
+  --tila-24: 96px;
+  --kulma-0: 0;
+  --kulma-1: 2px;
+  --kulma-puhe: 14px;
+  --varjo-leima: 5px 5px 0 #14263a;
+  --viiva-hius: 1px;
+  --viiva-tussi: 1.5px;
+  --viiva-paksu: 2px;
+  --viiva-korostus: 4px;
+  --leveys-sivu: 1200px;
+  --leveys-teksti: 736px;
+  --leveys-sivupalkki: 256px;
+  --font-otsikko: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-leipa: "Source Serif", Georgia, serif;
+}
+[data-theme="energia"] {
+  --korostus: #5cc9a7;
+  --korostus-tumma: #1f7a5c;
+  --korostus-hehku: #5cc9a766;
+}
+[data-theme="tekoaly"] {
+  --korostus: #8cc2ec;
+  --korostus-tumma: #2b5d86;
+  --korostus-hehku: #8cc2ec66;
+}
+[data-theme="hallinta"] {
+  --korostus: #bcaaf0;
+  --korostus-tumma: #5b45a8;
+  --korostus-hehku: #bcaaf066;
+}
+
+/* Piirustussarja – komponentit
+   Lataa tokens.css ensin. Osio valitaan juuren attribuutilla: <html data-theme="energia">.
+   Kaikki luokat alkavat ps-, jotta ne eivät sekoitu sivuston omiin. */
+
+/* ---------- Perusta ---------- */
+.ps, .ps-sivu {
+  background: var(--paperi);
+  color: var(--tussi);
+  font: 400 18px/1.65 var(--font-leipa);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *, .ps-sivu *, .ps *::before, .ps *::after { box-sizing: border-box; }
+.ps :focus-visible { outline: 3px solid var(--korostus); outline-offset: 3px; border-radius: var(--kulma-1); }
+/* :where pitää linkin perustyylin heikkona, jotta napin näköiset linkit (a.ps-nappi) saavat oman värinsä */
+:where(.ps) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+:where(.ps) a:hover { text-decoration-color: var(--korostus-tumma); }
+.ps-kehys { width: min(var(--leveys-sivu), 100% - 2 * clamp(20px, 4vw, 48px)); margin-inline: auto; }
+
+.ps-h1 { font: 760 clamp(40px, 4.4vw, 64px)/.98 var(--font-otsikko); font-stretch: 114%; letter-spacing: -.025em; margin: 0 0 28px; text-wrap: balance; }
+.ps-h2 { font: 720 clamp(32px, 3.6vw, 48px)/1.05 var(--font-otsikko); font-stretch: 112%; letter-spacing: -.02em; margin: 0 0 40px; text-wrap: balance; }
+.ps-h2-pieni { font: 720 22px/1.2 var(--font-otsikko); font-stretch: 112%; margin: 0 0 18px; padding-bottom: 6px; border-bottom: var(--viiva-korostus) solid var(--korostus); width: fit-content; }
+.ps-h3 { font: 650 17px/1.3 var(--font-otsikko); margin: 28px 0 6px; }
+.ps-johdanto { font-size: 20px; line-height: 1.6; color: var(--tussi-2); max-width: 40ch; }
+.ps-pieni { font: 400 15px/1.45 var(--font-otsikko); color: var(--betoni); }
+.ps-seloste { font: 500 12px/1.25 var(--font-otsikko); color: var(--betoni); }
+
+/* ---------- Napit ---------- */
+.ps-nappi {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 20px;
+  font: 600 16px/1.2 var(--font-otsikko); font-stretch: 105%;
+  color: var(--tussi); background: transparent;
+  border: var(--viiva-tussi) solid var(--tussi); border-radius: var(--kulma-1);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+.ps-nappi:hover { background: var(--tussi); color: var(--paperi); }
+.ps-nappi--ensisijainen { background: var(--korostus); border-color: var(--korostus); }
+.ps-nappi--ensisijainen:hover { background: var(--tussi); border-color: var(--tussi); color: var(--korostus); }
+.ps-nappi--vaalea { color: var(--paperi); border-color: var(--paperi); }
+.ps-nappi--vaalea:hover { background: var(--paperi); color: var(--tussi); }
+.ps-nappi--vaara { color: var(--virhe); border-color: var(--virhe); }
+.ps-nappi--vaara:hover { background: var(--virhe); color: #fff; }
+.ps-nappi--pieni { min-height: 36px; padding: 6px 14px; font-size: 15px; }
+.ps-nappi:disabled, .ps-nappi[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.ps-linkkinappi { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer; }
+
+/* ---------- Tagit ja tilat ---------- */
+.ps-tagi { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; font: 500 14px/1 var(--font-otsikko); border: 1px solid var(--tussi); border-radius: var(--kulma-1); background: transparent; }
+.ps-tila { display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1.2 var(--font-otsikko); }
+.ps-tila::before { content: ""; width: 9px; height: 9px; border: 1.5px solid currentColor; }
+.ps-tila--onnistui { color: var(--onnistui); }
+.ps-tila--onnistui::before { background: currentColor; }
+.ps-tila--varoitus { color: var(--varoitus); }
+.ps-tila--varoitus::before { transform: rotate(45deg); background: currentColor; }
+.ps-tila--virhe { color: var(--virhe); }
+.ps-tila--virhe::before { border-radius: 50%; background: currentColor; }
+.ps-tila--kesken { color: var(--betoni); }
+
+/* ---------- Nimiö (piirustuksen tunnistetaulukko) ---------- */
+.ps-nimio { display: grid; grid-template-columns: 104px 1fr; width: min(400px, 100%); background: var(--paperi); border: var(--viiva-tussi) solid var(--tussi); font-family: var(--font-otsikko); }
+.ps-nimio > img { width: 100%; height: 100%; object-fit: cover; border-right: var(--viiva-tussi) solid var(--tussi); }
+.ps-nimio dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.ps-nimio dl > div { padding: 7px 10px; border-bottom: 1px solid var(--viiva); }
+.ps-nimio dl > div:nth-child(odd) { border-right: 1px solid var(--viiva); }
+.ps-nimio dl > div:nth-last-child(-n+2) { border-bottom: 0; }
+.ps-nimio dt { font-size: 11px; color: var(--betoni); line-height: 1.2; }
+.ps-nimio dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; line-height: 1.25; }
+
+/* ---------- Selostus (termi + kuvaus riveinä) ---------- */
+.ps-selostus { margin: 0; border-top: var(--viiva-paksu) solid var(--tussi); }
+.ps-selostus > div { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--viiva); }
+.ps-selostus dt { font: 700 clamp(20px, 2.2vw, 26px)/1.15 var(--font-otsikko); font-stretch: 110%; letter-spacing: -.01em; }
+.ps-selostus dd { margin: 0; max-width: 58ch; }
+@media (max-width: 700px) { .ps-selostus > div { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ---------- Mittanauha (aikajana) ---------- */
+.ps-mittanauha { height: 40px; background: var(--korostus); border-block: 1px solid var(--korostus-tumma); display: flex; font: 600 12px/1 var(--font-otsikko); }
+.ps-mittanauha span { flex: 1; border-left: 1px solid var(--tussi); height: 35%; padding-left: 3px; }
+.ps-mittanauha span.iso { height: 100%; padding-top: 15px; }
+.ps-palkki { display: flex; flex-direction: column; font: 400 15px/1.3 var(--font-otsikko); }
+.ps-palkki b { font-weight: 650; }
+.ps-palkki::after { content: ""; height: 10px; margin-top: 6px; background: var(--tussi); }
+
+/* ---------- Taulukko ---------- */
+.ps-taulukko-alue { overflow-x: auto; border: var(--viiva-tussi) solid var(--tussi); background: var(--valkoinen); }
+.ps-taulukko { width: 100%; border-collapse: collapse; font: 400 15px/1.45 var(--font-otsikko); }
+.ps-taulukko caption { text-align: left; padding: 12px 14px; font-weight: 700; font-size: 17px; border-bottom: var(--viiva-tussi) solid var(--tussi); }
+.ps-taulukko th { text-align: left; font-weight: 650; font-size: 13px; color: var(--tussi-2); background: var(--paperi-2); padding: 10px 14px; border-bottom: var(--viiva-tussi) solid var(--tussi); white-space: nowrap; }
+.ps-taulukko th[aria-sort] button { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.ps-taulukko th[aria-sort="ascending"] button::after { content: "▲"; font-size: 9px; }
+.ps-taulukko th[aria-sort="descending"] button::after { content: "▼"; font-size: 9px; }
+.ps-taulukko td { padding: 11px 14px; border-bottom: 1px solid var(--viiva); vertical-align: top; }
+.ps-taulukko tr:last-child td { border-bottom: 0; }
+.ps-taulukko tbody tr:hover { background: color-mix(in srgb, var(--korostus) 12%, transparent); }
+.ps-taulukko tr[aria-selected="true"] { background: var(--korostus-hehku); }
+.ps-taulukko .luku { text-align: right; font-variant-numeric: tabular-nums; }
+.ps-taulukko .toiminnot { text-align: right; white-space: nowrap; }
+
+/* ---------- Lomake ---------- */
+.ps-lomake { display: grid; gap: 20px; max-width: 560px; font-family: var(--font-otsikko); }
+.ps-kentta { display: grid; gap: 6px; }
+.ps-kentta > label, .ps-kentta > legend { font: 600 15px/1.3 var(--font-otsikko); }
+.ps-kentta .apu { font-size: 14px; color: var(--betoni); line-height: 1.4; }
+.ps-syote, .ps-valinta, .ps-tekstialue {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  font: 400 16px/1.4 var(--font-otsikko); color: var(--tussi);
+  background: var(--valkoinen); border: var(--viiva-tussi) solid var(--tussi); border-radius: var(--kulma-1);
+}
+.ps-tekstialue { min-height: 120px; resize: vertical; }
+.ps-valinta { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--tussi) 50%), linear-gradient(-45deg, transparent 50%, var(--tussi) 50%); background-position: right 18px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; }
+.ps-syote::placeholder { color: var(--betoni); }
+.ps-syote:focus, .ps-valinta:focus, .ps-tekstialue:focus { outline: 3px solid var(--korostus); outline-offset: 1px; }
+.ps-kentta[data-virhe] .ps-syote, .ps-kentta[data-virhe] .ps-valinta, .ps-kentta[data-virhe] .ps-tekstialue { border-color: var(--virhe); border-width: 2px; }
+.ps-kentta .virhe { color: var(--virhe); font-size: 14px; font-weight: 600; }
+.ps-valinnat { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; }
+.ps-valintaruutu { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.ps-valintaruutu input { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: var(--viiva-tussi) solid var(--tussi); background: var(--valkoinen); display: grid; place-content: center; cursor: pointer; }
+.ps-valintaruutu input[type="radio"] { border-radius: 50%; }
+.ps-valintaruutu input:checked { background: var(--korostus); }
+.ps-valintaruutu input[type="checkbox"]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--tussi); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.ps-valintaruutu input[type="radio"]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tussi); }
+.ps-kytkin { display: inline-flex; align-items: center; gap: 10px; font: 500 16px/1.3 var(--font-otsikko); cursor: pointer; }
+.ps-kytkin input { appearance: none; width: 44px; height: 24px; border: var(--viiva-tussi) solid var(--tussi); background: var(--paperi-2); position: relative; cursor: pointer; margin: 0; }
+.ps-kytkin input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; background: var(--tussi); transition: transform .15s; }
+.ps-kytkin input:checked { background: var(--korostus); }
+.ps-kytkin input:checked::after { transform: translateX(20px); }
+.ps-pudotus { display: grid; place-items: center; gap: 6px; padding: 28px 20px; text-align: center; border: var(--viiva-tussi) dashed var(--tussi); background: var(--valkoinen); font: 400 15px/1.45 var(--font-otsikko); }
+.ps-pudotus strong { font-size: 16px; }
+.ps-pudotus[data-aktiivinen] { background: var(--korostus-hehku); border-style: solid; }
+.ps-tiedostot { list-style: none; margin: 0; padding: 0; font: 400 15px/1.4 var(--font-otsikko); }
+.ps-tiedostot li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--viiva); }
+.ps-edistyminen { height: 6px; background: var(--paperi-2); border: 1px solid var(--tussi); }
+.ps-edistyminen > i { display: block; height: 100%; background: var(--korostus-tumma); }
+
+/* ---------- Ilmoitukset ---------- */
+.ps-ilmoitus { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 14px 16px; border: var(--viiva-tussi) solid currentColor; font: 400 15px/1.45 var(--font-otsikko); color: var(--sininen); background: var(--valkoinen); }
+.ps-ilmoitus p { margin: 0; color: var(--tussi); }
+.ps-ilmoitus strong { display: block; color: var(--tussi); font-weight: 700; margin-bottom: 2px; }
+.ps-ilmoitus::before { content: ""; width: 12px; height: 12px; margin-top: 4px; background: currentColor; }
+.ps-ilmoitus--onnistui { color: var(--onnistui); background: var(--onnistui-pohja); }
+.ps-ilmoitus--varoitus { color: var(--varoitus); background: var(--varoitus-pohja); }
+.ps-ilmoitus--varoitus::before { transform: rotate(45deg); }
+.ps-ilmoitus--virhe { color: var(--virhe); background: var(--virhe-pohja); }
+.ps-ilmoitus--virhe::before { border-radius: 50%; }
+.ps-ilmoitus .sulje { all: unset; cursor: pointer; color: var(--tussi); font: 600 20px/1 var(--font-otsikko); padding: 0 4px; }
+.ps-paneeli { background: var(--paperi); border: var(--viiva-tussi) solid var(--tussi); box-shadow: var(--varjo-leima); padding: 18px 20px; font: 400 15px/1.5 var(--font-otsikko); }
+
+/* ---------- Yläpalkki ja sivupalkki ---------- */
+.ps-ylapalkki { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paperi) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--viiva); font-family: var(--font-otsikko); }
+.ps-ylapalkki-sisus { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.ps-logo { display: flex; align-items: center; gap: 10px; white-space: nowrap; min-width: 0; text-decoration: none; font: 700 17px/1 var(--font-otsikko); font-stretch: 112%; color: var(--tussi); }
+.ps-logo svg { width: 26px; height: 26px; fill: none; stroke: var(--tussi); stroke-width: 2; stroke-linejoin: round; }
+.ps-logo .osio { font-weight: 500; font-stretch: 100%; padding-left: 10px; border-left: 4px solid var(--korostus); }
+.ps-valikko { display: flex; gap: 24px; margin-left: auto; font: 500 15.5px/1 var(--font-otsikko); }
+.ps-valikko a { text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+.ps-valikko a:hover, .ps-valikko a[aria-current="page"] { border-bottom-color: var(--korostus); }
+
+.ps-sovellus { display: grid; grid-template-columns: var(--leveys-sivupalkki) minmax(0, 1fr); min-height: 100vh; background: var(--paperi); }
+.ps-sivupalkki { background: var(--tussi); color: var(--paperi); display: flex; flex-direction: column; font-family: var(--font-otsikko); }
+.ps-sivupalkki .ps-logo { color: var(--paperi); padding: 20px; border-bottom: 1px solid #ffffff22; }
+.ps-sivupalkki .ps-logo svg { stroke: var(--paperi); }
+.ps-sivupalkki nav { display: grid; padding: 12px 0; }
+.ps-sivupalkki nav a { display: flex; align-items: center; gap: 10px; padding: 11px 20px; color: var(--paperi); text-decoration: none; font-size: 15.5px; border-left: 4px solid transparent; }
+.ps-sivupalkki nav a:hover { background: #ffffff10; }
+.ps-sivupalkki nav a[aria-current="page"] { border-left-color: var(--korostus); background: var(--tussi-2); font-weight: 650; }
+.ps-sivupalkki .alaosa { margin-top: auto; padding: 16px 20px; font-size: 14px; color: var(--viiva); border-top: 1px solid #ffffff22; }
+.ps-sisalto { padding: 28px clamp(20px, 3vw, 40px); min-width: 0; }
+.ps-sisalto-otsikko { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; padding-bottom: 18px; margin-bottom: 24px; border-bottom: var(--viiva-paksu) solid var(--tussi); }
+.ps-sisalto-otsikko h1 { font: 720 32px/1.05 var(--font-otsikko); font-stretch: 112%; letter-spacing: -.015em; margin: 0; }
+.ps-murupolku { font: 400 14px/1.3 var(--font-otsikko); color: var(--betoni); margin-bottom: 6px; }
+@media (max-width: 860px) { .ps-sovellus { grid-template-columns: minmax(0, 1fr); } .ps-sivupalkki nav { display: flex; overflow-x: auto; padding: 0; } .ps-sivupalkki nav a { border-left: 0; border-bottom: 4px solid transparent; white-space: nowrap; } .ps-sivupalkki nav a[aria-current="page"] { border-bottom-color: var(--korostus); } .ps-sivupalkki .alaosa { display: none; } }
+
+/* ---------- Tunnusluvut ---------- */
+.ps-luvut { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--viiva); border: var(--viiva-tussi) solid var(--tussi); }
+.ps-luvut > div { padding: 14px 16px; background: var(--valkoinen); font-family: var(--font-otsikko); }
+.ps-luvut dt { font-size: 13px; color: var(--betoni); }
+.ps-luvut dd { margin: 4px 0 0; font: 720 30px/1 var(--font-otsikko); font-stretch: 108%; font-variant-numeric: tabular-nums; }
+.ps-luvut .muutos { display: block; margin-top: 6px; font: 500 13px/1.2 var(--font-otsikko); color: var(--betoni); }
+
+/* ---------- Kaavio ---------- */
+.ps-kaavio { border: var(--viiva-tussi) solid var(--tussi); background: var(--valkoinen); padding: 16px 18px 12px; font-family: var(--font-otsikko); }
+.ps-kaavio figcaption { font: 700 17px/1.3 var(--font-otsikko); margin-bottom: 2px; }
+.ps-kaavio .alaotsikko { font: 400 14px/1.4 var(--font-otsikko); color: var(--betoni); margin: 0 0 10px; }
+.ps-kaavio svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ps-kaavio .ruutu line { stroke: var(--viiva); stroke-width: 1; }
+.ps-kaavio .akseli { stroke: var(--tussi); stroke-width: 1.5; }
+.ps-kaavio text { fill: var(--betoni); font: 500 12px var(--font-otsikko); }
+.ps-kaavio .akseli, .ps-kaavio .ruutu line, .ps-kaavio [class^="sarja-"], .ps-kaavio .mitta { vector-effect: non-scaling-stroke; }
+.ps-kaavio .sarja-1 { stroke: var(--tussi); fill: none; stroke-width: 2; }
+.ps-kaavio .sarja-2 { stroke: var(--korostus-tumma); fill: none; stroke-width: 2.5; }
+.ps-kaavio .pylvas-1 { fill: var(--tussi); }
+.ps-kaavio .pylvas-2 { fill: var(--korostus); stroke: var(--korostus-tumma); }
+.ps-kaavio .mitta { stroke: var(--tussi); stroke-width: 1; fill: none; }
+.ps-kaavio .mitta-teksti { fill: var(--tussi); font-weight: 650; }
+.ps-kaavio .selite { display: flex; gap: 18px; margin-top: 8px; font: 500 13px/1 var(--font-otsikko); color: var(--tussi-2); }
+.ps-kaavio .selite span { display: inline-flex; align-items: center; gap: 6px; }
+.ps-kaavio .selite i { width: 14px; height: 3px; background: var(--tussi); }
+.ps-kaavio .selite i.k { background: var(--korostus-tumma); height: 4px; }
+
+/* ---------- Keskustelu (tekoäly) ---------- */
+.ps-keskustelu { display: grid; gap: 16px; padding: 22px; background: var(--tussi); color: var(--paperi); font-size: 17px; }
+.ps-kysymys { justify-self: end; max-width: 85%; background: var(--paperi); color: var(--tussi); padding: 12px 16px; border-radius: var(--kulma-puhe) var(--kulma-puhe) var(--kulma-1) var(--kulma-puhe); font: 500 16px/1.4 var(--font-otsikko); margin: 0; }
+.ps-vastaus { max-width: 92%; border-left: 2px solid var(--korostus); padding: 2px 0 2px 16px; }
+.ps-vastaus p { margin: 0 0 10px; }
+.ps-lahde { font: 500 14px/1.4 var(--font-otsikko); color: var(--sininen-vaalea); margin: 0; }
+.ps-lahde span { display: inline-block; margin-right: 6px; padding: 1px 7px; border: 1px solid currentColor; border-radius: var(--kulma-1); }
+
+/* ---------- Kartoituskehys (hero-kuva) ---------- */
+.ps-kartoitus { position: relative; overflow: hidden; background: var(--tussi); aspect-ratio: 5 / 6; }
+.ps-kartoitus > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ps-kartoitus > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--paperi); stroke-width: 1.5; }
+.ps-kartoitus .pohjoinen path { fill: var(--korostus); stroke: none; }
+
+/* ---------- Tyhjä tila ja lataus ---------- */
+.ps-tyhja { display: grid; justify-items: start; gap: 10px; padding: 32px; border: var(--viiva-tussi) dashed var(--viiva); font: 400 15px/1.5 var(--font-otsikko); color: var(--tussi-2); }
+.ps-tyhja strong { font: 700 19px/1.2 var(--font-otsikko); color: var(--tussi); }
+.ps-lataus { height: 14px; background: linear-gradient(90deg, var(--paperi-2) 0 40%, var(--korostus-hehku) 50%, var(--paperi-2) 60% 100%) 0 0 / 300% 100%; animation: ps-skannaa 1.4s linear infinite; }
+@keyframes ps-skannaa { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .ps-lataus { animation: none; } }
+
+/* ---------- Evästepalkki ---------- */
+.ps-evaste { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding: 16px 20px; background: var(--paperi); border: var(--viiva-tussi) solid var(--tussi); box-shadow: var(--varjo-leima); font: 400 15px/1.45 var(--font-otsikko); max-width: 960px; }
+.ps-evaste p { margin: 0; }
+.ps-evaste .otsikko { font-weight: 700; font-size: 16px; }
+.ps-evaste .napit { display: flex; gap: 10px; grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 640px) { .ps-evaste { grid-template-columns: 1fr; } .ps-evaste .napit { grid-column: 1; grid-row: auto; margin-top: 10px; } }
+
+/* ---------- Responsiivisuus (1.1.0) ----------
+   Taitekohdat: 960 px (palstat allekkain), 760 px (puhelin vaaka / pieni tabletti), 420 px (puhelin).
+   Testaa aina 390 px leveydellä. Vaakavieritys vain taulukossa, jolle ei ole korttinäkymää. */
+
+/* Kosketuslaitteilla jokainen painettava kohde vähintään 44 px korkea */
+@media (pointer: coarse) {
+  .ps-nappi--pieni { min-height: 44px; padding-inline: 16px; }
+  .ps-valintaruutu { min-height: 44px; align-items: center; }
+  .ps-valikko a { padding: 14px 0; }
+  .ps-ilmoitus .sulje { min-width: 44px; min-height: 44px; display: grid; place-items: center; margin: -12px -12px -12px 0; }
+}
+
+/* Nappirivit rivittyvät */
+.ps-napit { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Yläpalkki */
+@media (max-width: 760px) {
+  .ps-valikko { display: none; }
+  .ps-ylapalkki-sisus { justify-content: space-between; gap: 12px; }
+}
+@media (max-width: 420px) {
+  .ps-ylapalkki .ps-nappi { display: none; }
+  .ps-logo { font-size: 16px; }
+}
+
+/* Sovelluksen otsikkorivi: nappi omalle rivilleen ja koko levyiseksi */
+@media (max-width: 600px) {
+  .ps-sisalto { padding: 20px 16px; }
+  .ps-sisalto-otsikko { flex-direction: column; align-items: stretch; }
+  .ps-sisalto-otsikko h1 { font-size: 26px; }
+  .ps-sisalto-otsikko .ps-nappi { width: 100%; }
+}
+
+/* Taulukko: puhelimella jokainen rivi on kortti, sarakkeen nimi data-otsikko-attribuutista */
+@media (max-width: 600px) {
+  .ps-taulukko--kortit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ps-taulukko--kortit, .ps-taulukko--kortit tbody, .ps-taulukko--kortit tr, .ps-taulukko--kortit td { display: block; width: 100%; }
+  .ps-taulukko--kortit tr { padding: 10px 14px; border-bottom: 1px solid var(--viiva); }
+  .ps-taulukko--kortit tr:last-child { border-bottom: 0; }
+  .ps-taulukko--kortit td { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 5px 0; border: 0; text-align: left; }
+  .ps-taulukko--kortit td::before { content: attr(data-otsikko); font-size: 13px; font-weight: 600; color: var(--betoni); }
+  .ps-taulukko--kortit td.luku { text-align: left; }
+  .ps-taulukko--kortit td.toiminnot { display: flex; gap: 8px; padding-top: 10px; }
+  .ps-taulukko--kortit td.toiminnot::before { display: none; }
+  .ps-taulukko--kortit td.toiminnot .ps-nappi { flex: 1; }
+}
+/* Ilman korttinäkymää taulukko säilyttää minimileveyden ja vierii omassa alueessaan */
+.ps-taulukko:not(.ps-taulukko--kortit) { min-width: 560px; }
+
+/* Tiedostolista: nimi omalle rivilleen */
+@media (max-width: 600px) {
+  .ps-tiedostot li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nimi nimi" "tila toiminto"; row-gap: 8px; }
+  .ps-tiedostot li > :nth-child(1) { grid-area: nimi; overflow-wrap: anywhere; }
+  .ps-tiedostot li > :nth-child(2) { grid-area: tila; }
+  .ps-tiedostot li > :nth-child(3) { grid-area: toiminto; }
+  .ps-pudotus { padding: 22px 16px; }
+}
+
+/* Kaavio: SVG skaalautuu kaavion leveyden mukaan, tekstit pysyvät noin 12 px:n kokoisina.
+   Edellyttää viewBox-leveyttä 600. Koko säätyy kaavion omasta leveydestä (container query). */
+.ps-kaavio { container-type: inline-size; }
+.ps-kaavio .selite { flex-wrap: wrap; gap: 8px 16px; }
+@container (max-width: 560px) { .ps-kaavio text { font-size: 14px; } }
+@container (max-width: 460px) { .ps-kaavio text { font-size: 17px; } }
+@container (max-width: 360px) { .ps-kaavio text { font-size: 21px; } }
+@container (max-width: 280px) { .ps-kaavio text { font-size: 26px; } }
+@media (max-width: 420px) { .ps-kaavio { padding: 14px 12px 10px; } }
+
+/* Nimiö, keskustelu, evästepalkki, ilmoitus */
+@media (max-width: 420px) {
+  .ps-nimio { grid-template-columns: 72px 1fr; }
+  .ps-nimio dd { font-size: 13px; }
+  .ps-keskustelu { padding: 16px; }
+  .ps-kysymys, .ps-vastaus { max-width: 100%; }
+  .ps-evaste .napit .ps-nappi { flex: 1; }
+  .ps-ilmoitus { padding: 12px; gap: 10px; }
+}
+
+/* Mittanauha: puhelimella palkit listaksi, nauha piiloon */
+@media (max-width: 600px) {
+  .ps-mittanauha { display: none; }
+  .ps-palkki { grid-column: 1 / -1 !important; padding: 4px 0 4px 12px; border-left: 4px solid var(--korostus); }
+  .ps-palkki::after { display: none; }
+}

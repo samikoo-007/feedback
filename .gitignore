@@ -1,0 +1,46 @@
+# --- Salaisuudet: ei koskaan gittiin ---
+.env
+.env.*
+*.env
+!.env.example
+secrets*
+*.secret
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+*.gpg
+
+# --- Ajonaikainen data ---
+targets.json
+*.db
+*.db-*
+*.sqlite*
+data/
+logs/
+*.log
+*.bak
+*.bak-*
+*.tzbak
+backup*/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# --- Käyttöjärjestelmä ja editorit ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Paikalliset kuvakaappaukset ---
+mock/shots/

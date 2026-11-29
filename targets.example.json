@@ -1,0 +1,7 @@
+{
+  "_ohje": "Kopioi tiedostoksi targets.json hakemistoon FEEDBACK_HOME (tai polkuun FEEDBACK_TARGETS_FILE). Nimet näkyvät kutsuissa ja vastauksissa. Älä muuta olemassa olevan kohteen nimeä: vanhat vastaukset viittaavat siihen.",
+  "targets": [
+    "As Oy Esimerkkitalo",
+    "Kiinteistö Oy Mallikatu 1"
+  ]
+}

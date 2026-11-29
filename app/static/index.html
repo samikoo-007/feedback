@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="sivusto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#edf0ee" />
+  <title>Palaute</title>
+  <link rel="preload" href="/static/ulkoasu/fontit/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/static/ulkoasu/ulkoasu.css?v=1.1.1" />
+  <link rel="stylesheet" href="/static/feedback.css?v=20261129a" />
+</head>
+<body class="ps fb">
+  <header class="ps-ylapalkki fb-ylapalkki">
+    <div class="ps-kehys ps-ylapalkki-sisus">
+      <a class="ps-logo" href="/" data-i18n-aria="homeLabel" aria-label="Palaute, alkuun">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16" /><path d="M11 28v-9h10v9" /></svg>
+        <span data-i18n="brand">Palaute</span>
+      </a>
+      <div class="fb-oikea">
+        <div class="fb-kielet" id="lang-switch" role="group" data-i18n-aria="lang" aria-label="Kieli"></div>
+        <a class="ps-nappi ps-nappi--pieni" href="https://samikuivalainen.fi">samikuivalainen.fi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ps-kehys fb-sisus">
+    <!-- Kutsun avaus -->
+    <section id="view-gate" class="fb-arkki" aria-labelledby="gate-title">
+      <h1 id="gate-title" class="fb-otsikko" data-i18n="gateTitle">Avaa kutsu</h1>
+      <p class="fb-johdanto" data-i18n="gateHint"></p>
+      <div id="gate-error" class="ps-ilmoitus ps-ilmoitus--virhe fb-ilmoitus hidden" role="alert"><p></p></div>
+      <form class="ps-lomake fb-lomake" id="gate-form" novalidate>
+        <div class="ps-kentta">
+          <label for="token-input" data-i18n="token"></label>
+          <input id="token-input" class="ps-syote" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="ps-kentta">
+          <label for="pin-input" data-i18n="pin"></label>
+          <input id="pin-input" class="ps-syote" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" />
+          <span class="apu" data-i18n="pinHint"></span>
+        </div>
+        <button id="unlock-btn" type="submit" class="ps-nappi ps-nappi--ensisijainen" data-i18n="unlock">Avaa lomake</button>
+      </form>
+    </section>
+
+    <!-- Lomake -->
+    <section id="view-form" class="fb-arkki hidden" aria-labelledby="form-title">
+      <h1 id="form-title" class="fb-otsikko" data-i18n="title"></h1>
+      <p class="fb-johdanto" data-i18n="subtitle"></p>
+
+      <figure id="invite-info" class="ps-nimio fb-nimio hidden" data-i18n-aria="inviteInfo" aria-label="Kutsun tiedot">
+        <dl>
+          <div><dt data-i18n="targetLabel"></dt><dd id="invite-target"></dd></div>
+          <div><dt data-i18n="answerLabel"></dt><dd data-i18n="anonymous"></dd></div>
+        </dl>
+      </figure>
+
+      <form class="ps-lomake fb-lomake" id="feedback-form" novalidate>
+        <div class="ps-kentta fb-rooli">
+          <label for="role" data-i18n="role"></label>
+          <select id="role" class="ps-valinta"></select>
+        </div>
+
+        <fieldset class="ps-kentta">
+          <legend data-i18n="nps"></legend>
+          <div id="nps" class="fb-nps"></div>
+          <div class="fb-asteikko"><span data-i18n="npsLow"></span><span data-i18n="npsHigh"></span></div>
+        </fieldset>
+
+        <fieldset class="ps-kentta">
+          <legend data-i18n="strengths"></legend>
+          <span id="strength-count" class="fb-laskuri" aria-live="polite"></span>
+          <div id="strengths" class="fb-vahvuudet"></div>
+        </fieldset>
+
+        <div class="ps-kentta">
+          <label for="comment" data-i18n="comment"></label>
+          <textarea id="comment" class="ps-tekstialue" rows="4"></textarea>
+          <span class="apu" data-i18n="commentHint"></span>
+        </div>
+
+        <div>
+          <button id="submit-btn" type="submit" class="ps-nappi ps-nappi--ensisijainen" data-i18n="submit"></button>
+          <div id="form-error" class="ps-ilmoitus ps-ilmoitus--virhe fb-ilmoitus alla hidden" role="alert"><p></p></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Kiitos -->
+    <section id="view-thanks" class="fb-arkki hidden" aria-labelledby="thanks-title">
+      <h1 id="thanks-title" class="fb-otsikko" data-i18n="thanks"></h1>
+      <p class="fb-johdanto" data-i18n="thanksSub"></p>
+      <p class="ps-tila ps-tila--onnistui fb-pieni" data-i18n="saved"></p>
+
+      <hr class="fb-erotin" />
+      <h2 class="fb-h2" data-i18n="thanksNetworkTitle"></h2>
+      <p class="fb-teksti" data-i18n="thanksNetworkBody"></p>
+      <a class="ps-nappi" href="https://fi.linkedin.com/in/samikuivalainen" target="_blank" rel="noopener noreferrer" data-i18n="thanksNetworkCta"></a>
+
+      <div id="public-stats" class="hidden">
+        <hr class="fb-erotin" />
+        <h2 class="fb-h2" data-i18n="publicStats"></h2>
+        <dl class="ps-luvut fb-luvut">
+          <div><dt data-i18n="npsAvg"></dt><dd id="stat-nps">–</dd></div>
+          <div><dt data-i18n="responses"></dt><dd id="stat-count">–</dd></div>
+        </dl>
+        <h3 class="fb-alaotsikko" data-i18n="strengthsRanked"></h3>
+        <div id="stat-strengths" class="fb-palkit"></div>
+      </div>
+    </section>
+
+    <!-- Jo vastattu -->
+    <section id="view-already" class="fb-arkki hidden" aria-labelledby="already-title">
+      <h1 id="already-title" class="fb-otsikko" data-i18n="alreadyTitle"></h1>
+      <p class="fb-johdanto" data-i18n="alreadyBody"></p>
+      <p class="ps-pieni fb-pieni" data-i18n="alreadyNote"></p>
+    </section>
+
+    <!-- Vanhentunut -->
+    <section id="view-expired" class="fb-arkki hidden" aria-labelledby="expired-title">
+      <h1 id="expired-title" class="fb-otsikko" data-i18n="expiredTitle"></h1>
+      <p class="fb-johdanto" data-i18n="expiredBody"></p>
+    </section>
+  </main>
+
+  <footer class="ps-kehys fb-ala"><span data-i18n="collector"></span> <a href="https://samikuivalainen.fi">samikuivalainen.fi</a></footer>
+
+  <script src="/static/i18n.js?v=20261129a"></script>
+  <script src="/static/app.js?v=20261129a"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fi" data-theme="sivusto">
+<head>
+<meta charset="utf-8">
+<title>Palaute – lomake</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ulkoasu/ulkoasu.css">
+<link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#edf0ee}
+</style>
+</helmet>
+<div class="ps fb {{tila}}" data-theme="sivusto" style="width: 390px; min-height: 1640px;">
+  <header class="ps-ylapalkki fb-ylapalkki">
+    <div class="ps-kehys ps-ylapalkki-sisus">
+      <a class="ps-logo" href="#" aria-label="Palaute, alkuun">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V12L16 4l12 8v16"></path><path d="M11 28v-9h10v9"></path></svg>
+        <span>Palaute</span>
+      </a>
+      <div class="fb-kielet" role="group" aria-label="Kieli">
+        <button type="button" aria-pressed="true">FI</button>
+        <button type="button" aria-pressed="false">SV</button>
+        <button type="button" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <div class="ps-mittanauha fb-mittanauha" aria-hidden="true"></div>
+
+  <main class="ps-kehys fb-sisus">
+    <section class="fb-arkki" aria-labelledby="otsikko">
+      <h1 id="otsikko" class="fb-otsikko">Anna palautetta</h1>
+      <p class="fb-johdanto">Kolme kysymystä ja vapaa kommentti. Vastaus on anonyymi.</p>
+
+      <figure class="ps-nimio fb-nimio" aria-label="Kutsun tiedot">
+        <dl>
+          <div><dt>Palaute koskee</dt><dd>As Oy Esimerkkitalo</dd></div>
+          <div><dt>Vastaus</dt><dd>Anonyymi</dd></div>
+        </dl>
+      </figure>
+
+      <form class="ps-lomake" style="max-width: none; gap: 28px;">
+        <div class="ps-kentta">
+          <label for="rooli">Roolisi</label>
+          <select id="rooli" class="ps-valinta">
+            <option>Hallituksen jäsen / Puheenjohtaja</option>
+            <option>Isännöitsijä / Asiantuntija</option>
+            <option>Osakas / Asukas</option>
+            <option>Urakoitsija / Yhteistyökumppani</option>
+            <option>Muu</option>
+          </select>
+        </div>
+
+        <fieldset class="ps-kentta" style="border: 0; padding: 0; margin: 0;">
+          <legend style="margin-bottom: 8px;">Kuinka todennäköisesti suosittelisit minua? (0–10)</legend>
+          <div class="fb-nps">
+            <button type="button" aria-pressed="false">0</button>
+            <button type="button" aria-pressed="false">1</button>
+            <button type="button" aria-pressed="false">2</button>
+            <button type="button" aria-pressed="false">3</button>
+            <button type="button" aria-pressed="false">4</button>
+            <button type="button" aria-pressed="false">5</button>
+            <button type="button" aria-pressed="false">6</button>
+            <button type="button" aria-pressed="false">7</button>
+            <button type="button" aria-pressed="false">8</button>
+            <button type="button" aria-pressed="true">9</button>
+            <button type="button" aria-pressed="false">10</button>
+          </div>
+          <div class="fb-asteikko"><span>0 = en lainkaan</span><span>10 = erittäin todennäköisesti</span></div>
+        </fieldset>
+
+        <fieldset class="ps-kentta" style="border: 0; padding: 0; margin: 0;">
+          <legend style="margin-bottom: 4px;">Vahvuudet</legend>
+          <span class="fb-laskuri" style="margin-bottom: 8px;">Valitse enintään 3. Valittu 2/3.</span>
+          <div class="fb-vahvuudet">
+            <button type="button" class="fb-vahvuus" aria-pressed="true">Aktiivinen &amp; aloitteellinen</button>
+            <button type="button" class="fb-vahvuus" aria-pressed="false">Selkeä viestijä</button>
+            <button type="button" class="fb-vahvuus" aria-pressed="true">Talous- ja/tai hankeosaaja</button>
+            <button type="button" class="fb-vahvuus" aria-pressed="false">Ratkaisukeskeinen</button>
+            <button type="button" class="fb-vahvuus" aria-pressed="false">Strateginen &amp; pitkäjänteinen</button>
+            <button type="button" class="fb-vahvuus" aria-pressed="false">Tasapuolinen &amp; riippumaton</button>
+          </div>
+        </fieldset>
+
+        <div class="ps-kentta">
+          <label for="kommentti">Avoin palaute tai kehitysidea (valinnainen)</label>
+          <textarea id="kommentti" class="ps-tekstialue" rows="4"></textarea>
+          <span class="apu">Älä kirjoita nimeäsi, jos haluat pysyä anonyyminä.</span>
+        </div>
+
+        <button type="button" class="ps-nappi ps-nappi--ensisijainen" style="width: 100%;">Lähetä palaute</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="ps-kehys fb-ala">Palautteen kerää Sami Kuivalainen. <a href="#">samikuivalainen.fi</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keltainen":{"editor":"enum","options":["hillitty","normaali"],"default":"hillitty"},"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { tila: (this.props.keltainen ?? 'hillitty') === 'hillitty' ? 'hillitty' : '' };
+  }
+}
+</script>
+</body>
+</html>

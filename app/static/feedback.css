@@ -1,0 +1,144 @@
+/* Feedback – sovelluskohtaiset tyylit Piirustussarjan päälle.
+   Lataa /static/ulkoasu/ulkoasu.css ensin. Vain tokenit, ei omia värejä.
+   Keltainen hillittynä: ensisijainen nappi tussi, keltainen viivoissa, valinnoissa ja fokuksessa. */
+
+html, body { margin: 0; }
+body.ps { min-height: 100vh; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+/* Yläpalkki: kielivalinta oikealla */
+.fb-ylapalkki .ps-ylapalkki-sisus { justify-content: space-between; gap: 16px; }
+.fb-oikea { display: flex; align-items: center; gap: 20px; }
+@media (max-width: 760px) { .fb-oikea .ps-nappi { display: none; } }
+.fb-kielet { display: flex; gap: 4px; font: 600 14px/1 var(--font-otsikko); }
+.fb-kielet button {
+  min-width: 44px; min-height: 44px; padding: 0 8px;
+  font: inherit; color: var(--betoni); background: transparent;
+  border: 1px solid transparent; border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-kielet button:hover { color: var(--tussi); }
+.fb-kielet button[aria-pressed="true"] { color: var(--tussi); border-color: var(--tussi); background: var(--valkoinen); }
+
+/* Arkki */
+.fb-sisus { flex: 1; padding: 32px 0 64px; }
+@media (min-width: 700px) { .fb-sisus { padding-top: 56px; } }
+.fb-arkki {
+  background: var(--valkoinen);
+  border: var(--viiva-tussi) solid var(--tussi);
+  padding: 24px 20px 28px;
+  max-width: var(--leveys-teksti);
+  margin-inline: auto;
+}
+@media (min-width: 700px) { .fb-arkki { padding: 40px 48px 44px; } }
+
+.fb-otsikko { font: 760 40px/1 var(--font-otsikko); font-stretch: 114%; letter-spacing: -.025em; margin: 0 0 14px; text-wrap: balance; }
+@media (min-width: 700px) { .fb-otsikko { font-size: 52px; } }
+.fb-otsikko::after { content: ""; display: block; width: 56px; height: var(--viiva-korostus); margin-top: 14px; background: var(--korostus); }
+.fb-johdanto { font: 400 18px/1.6 var(--font-leipa); color: var(--tussi-2); margin: 0 0 24px; max-width: 52ch; }
+
+.fb-nimio { width: 100%; margin: 0 0 28px; grid-template-columns: 1fr; }
+.fb-nimio dl { grid-template-columns: 1.6fr 1fr; }
+
+.fb-lomake { max-width: none; gap: 28px; }
+.fb-lomake fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fb-lomake legend { padding: 0; margin-bottom: 8px; }
+@media (min-width: 700px) { .fb-rooli { max-width: 420px; } }
+
+/* NPS 0–10: puhelimella 6 + 5, leveällä yksi rivi */
+.fb-nps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 700px) { .fb-nps { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
+.fb-nps button {
+  min-height: 46px; font: 650 17px/1 var(--font-otsikko); font-variant-numeric: tabular-nums;
+  color: var(--tussi); background: var(--valkoinen);
+  border: var(--viiva-tussi) solid var(--tussi); border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-nps button:hover { background: var(--paperi); }
+.fb-nps button[aria-pressed="true"] { background: var(--tussi); color: var(--paperi); }
+.fb-asteikko { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font: 500 13px/1.3 var(--font-otsikko); color: var(--betoni); }
+
+/* Vahvuudet: valintaruutunapit, enintään 3 */
+.fb-laskuri { display: block; margin: 0 0 8px; font: 500 14px/1.3 var(--font-otsikko); color: var(--betoni); }
+.fb-vahvuudet { display: grid; gap: 8px; }
+@media (min-width: 700px) { .fb-vahvuudet { grid-template-columns: 1fr 1fr; } }
+.fb-vahvuus {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; text-align: left;
+  font: 500 16px/1.3 var(--font-otsikko); color: var(--tussi); background: var(--valkoinen);
+  border: 1px solid var(--viiva); border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-vahvuus::before {
+  content: ""; flex: none; width: 20px; height: 20px;
+  border: var(--viiva-tussi) solid var(--tussi); background: var(--valkoinen);
+}
+.fb-vahvuus:hover { border-color: var(--tussi); }
+.fb-vahvuus[aria-pressed="true"] { border: var(--viiva-tussi) solid var(--tussi); }
+.fb-vahvuus[aria-pressed="true"]::before {
+  background: var(--korostus) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%2314263a' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+.fb-vahvuus:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Hillitty keltainen: ensisijainen nappi tussilla */
+.fb .ps-nappi--ensisijainen { background: var(--tussi); border-color: var(--tussi); color: var(--paperi); }
+.fb .ps-nappi--ensisijainen:hover { background: var(--tussi-2); border-color: var(--tussi-2); color: var(--korostus); }
+.fb .ps-nappi--ensisijainen:disabled { opacity: .6; }
+.fb-arkki .ps-nappi { width: 100%; }
+@media (min-width: 700px) { .fb-arkki .ps-nappi { width: auto; min-width: 240px; } }
+
+.fb-ilmoitus { margin: 0 0 20px; }
+.fb-ilmoitus.alla { margin: 16px 0 0; }
+
+.fb-erotin { border: 0; border-top: 1px solid var(--viiva); margin: 32px 0 28px; }
+.fb-h2 { font: 700 22px/1.2 var(--font-otsikko); font-stretch: 110%; margin: 0 0 8px; }
+.fb-teksti { font: 400 17px/1.6 var(--font-leipa); margin: 0 0 18px; max-width: 52ch; }
+.fb-pieni { margin: 0; }
+
+/* Julkinen yhteenveto */
+.fb-luvut { margin: 14px 0 0; }
+.fb-alaotsikko { font: 600 14px/1.3 var(--font-otsikko); color: var(--betoni); margin: 24px 0 0; }
+.fb-palkit { display: grid; gap: 14px; margin-top: 16px; }
+.fb-palkki { font: 500 15px/1.3 var(--font-otsikko); }
+.fb-palkki .rivi { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.fb-palkki .maara { color: var(--betoni); font-variant-numeric: tabular-nums; }
+.fb-palkki .ura { height: 8px; background: var(--paperi-2); border: 1px solid var(--tussi); }
+.fb-palkki .tayte { height: 100%; background: var(--tussi); min-width: 4px; }
+.fb-palkki.karki .nimi { font-weight: 650; }
+.fb-palkki.karki .tayte { background: var(--korostus-tumma); }
+
+.fb-ala { padding: 20px 0 40px; border-top: 1px solid var(--viiva); font: 400 14px/1.4 var(--font-otsikko); color: var(--betoni); }
+
+/* ---------- Hallinta (admin) ---------- */
+.fb-kapea { max-width: 460px; }
+.fb-hallinta { display: grid; gap: 24px; }
+.fb-paneeli { background: var(--valkoinen); border: var(--viiva-tussi) solid var(--tussi); padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+@media (min-width: 700px) { .fb-paneeli { padding: 28px 32px; } }
+.fb-paneeli-otsikko { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.fb-paneeli-otsikko .fb-h2 { margin: 0; }
+.fb-h1 { font: 740 32px/1.05 var(--font-otsikko); font-stretch: 112%; letter-spacing: -.02em; margin: 0; }
+.fb-paneeli .fb-h2 { font-size: 19px; margin: 0 0 4px; }
+.fb-kaksi { display: grid; gap: 24px; }
+@media (min-width: 900px) { .fb-kaksi { grid-template-columns: 1fr 1fr; } }
+.fb-paneeli .fb-palkit { margin-top: 8px; }
+.fb-avattava { border-top: 1px solid var(--viiva); padding-top: 12px; }
+.fb-avattava summary { cursor: pointer; font: 650 16px/1.3 var(--font-otsikko); min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.fb-avattava summary::before { content: "+"; width: 20px; font-weight: 700; }
+.fb-avattava[open] summary::before { content: "–"; }
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+.fb-vastaukset { display: grid; gap: 8px; overflow-y: auto; max-height: 36rem; }
+.fb-vastaukset.rajattu { max-height: 18rem; }
+.fb-vastaus { border: 1px solid var(--viiva); padding: 10px 12px; background: var(--paperi); }
+.fb-vastaus .teksti { margin: 4px 0 0; font: 400 16px/1.5 var(--font-leipa); white-space: pre-wrap; }
+.fb-vienti { font: 400 13px/1.5 ui-monospace, "SFMono-Regular", Menlo, monospace; min-height: 140px; }
+.fb-pohjat { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) { .fb-pohjat { grid-template-columns: 1fr 1fr; } }
+.fb-kieli-kentta { max-width: 160px; }
+.fb-asetus { margin: 4px 0; }
+.fb-viesti { margin: 0; }
+.fb-paneeli .ps-ilmoitus.alla { margin: 0; }
+.fb-paneeli > .ps-nappi, .fb-paneeli .fb-lomake > .ps-nappi { justify-self: start; }
+.fb-paneeli code { font: 500 14px/1 ui-monospace, Menlo, monospace; background: var(--paperi-2); padding: 2px 5px; }
+.fb-admin .ps-luvut .muutos { font-size: 12px; }
+
+/* ---------- Upotus (/embed/wordcloud) ---------- */
+body.fb-upotus { min-height: 0; display: block; }
+.fb-upotus-sisus { min-height: 220px; padding: 20px 24px; }
+.fb-upotus .fb-alaotsikko { margin-top: 0; }

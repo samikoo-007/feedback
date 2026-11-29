@@ -1,0 +1,85 @@
+/* Feedback – sovelluskohtaiset tyylit Piirustussarjan päälle (lataa ulkoasu.css ensin).
+   Vain tokenit, ei omia värejä. */
+
+body { margin: 0; }
+.fb { min-height: 100%; }
+
+/* Yläpalkki: kielivalinta oikealla */
+.fb-ylapalkki .ps-ylapalkki-sisus { justify-content: space-between; gap: 16px; }
+.fb-kielet { display: flex; gap: 4px; font: 600 14px/1 var(--font-otsikko); }
+.fb-kielet button {
+  min-width: 44px; min-height: 44px; padding: 0 8px;
+  font: inherit; color: var(--betoni); background: transparent;
+  border: 1px solid transparent; border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-kielet button[aria-pressed="true"] { color: var(--tussi); border-color: var(--tussi); background: var(--valkoinen); }
+
+/* Arkki: lomake valkoisella paperin päällä, terävät kulmat */
+.fb-sisus { padding: 32px 0 64px; }
+.fb-arkki {
+  background: var(--valkoinen);
+  border: var(--viiva-tussi) solid var(--tussi);
+  padding: 24px 20px 28px;
+  max-width: 640px;
+}
+@media (min-width: 700px) { .fb-arkki { padding: 40px 48px 44px; } }
+
+.fb-otsikko { font: 760 40px/1 var(--font-otsikko); font-stretch: 114%; letter-spacing: -.025em; margin: 0 0 14px; }
+@media (min-width: 700px) { .fb-otsikko { font-size: 52px; } }
+.fb-otsikko::after { content: ""; display: block; width: 56px; height: var(--viiva-korostus); margin-top: 14px; background: var(--korostus); }
+.fb-johdanto { font: 400 18px/1.6 var(--font-leipa); color: var(--tussi-2); margin: 0 0 24px; max-width: 52ch; }
+
+/* Nimiö: kohde ja anonymiteetti */
+.fb-nimio { width: 100%; margin: 0 0 28px; }
+.fb-nimio dl { grid-template-columns: 1.6fr 1fr; }
+
+/* NPS 0–10: puhelimella 6 + 5, leveällä yksi rivi */
+.fb-nps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 700px) { .fb-nps { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
+.fb-nps button {
+  min-height: 46px; font: 650 17px/1 var(--font-otsikko); font-variant-numeric: tabular-nums;
+  color: var(--tussi); background: var(--valkoinen);
+  border: var(--viiva-tussi) solid var(--tussi); border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-nps button[aria-pressed="true"] { background: var(--tussi); color: var(--paperi); }
+.fb-asteikko { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font: 500 13px/1.3 var(--font-otsikko); color: var(--betoni); }
+
+/* Vahvuudet: valintaruutunapit, enintään 3 */
+.fb-vahvuudet { display: grid; gap: 8px; }
+@media (min-width: 700px) { .fb-vahvuudet { grid-template-columns: 1fr 1fr; } }
+.fb-vahvuus {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; text-align: left;
+  font: 500 16px/1.3 var(--font-otsikko); color: var(--tussi); background: var(--valkoinen);
+  border: 1px solid var(--viiva); border-radius: var(--kulma-1); cursor: pointer;
+}
+.fb-vahvuus::before {
+  content: ""; flex: none; width: 20px; height: 20px;
+  border: var(--viiva-tussi) solid var(--tussi); background: var(--valkoinen);
+}
+.fb-vahvuus[aria-pressed="true"] { border: var(--viiva-tussi) solid var(--tussi); }
+.fb-vahvuus[aria-pressed="true"]::before {
+  background: var(--korostus) linear-gradient(-45deg, transparent 46%, var(--tussi) 46%, var(--tussi) 58%, transparent 58%);
+}
+.fb-vahvuus:disabled { opacity: .45; cursor: not-allowed; }
+
+.fb-laskuri { font: 500 14px/1.3 var(--font-otsikko); color: var(--betoni); }
+.fb-erotin { border: 0; border-top: 1px solid var(--viiva); margin: 32px 0 28px; }
+.fb-h2 { font: 700 22px/1.2 var(--font-otsikko); font-stretch: 110%; margin: 0 0 8px; }
+.fb-teksti { font: 400 17px/1.6 var(--font-leipa); margin: 0 0 18px; max-width: 52ch; }
+
+/* Vahvuuspalkit yhteenvedossa */
+.fb-palkit { display: grid; gap: 14px; margin-top: 16px; }
+.fb-palkki { font: 500 15px/1.3 var(--font-otsikko); }
+.fb-palkki .rivi { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.fb-palkki .maara { color: var(--betoni); font-variant-numeric: tabular-nums; }
+.fb-palkki .ura { height: 8px; background: var(--paperi-2); border: 1px solid var(--tussi); }
+.fb-palkki .tayte { height: 100%; background: var(--tussi); }
+.fb-palkki.karki .tayte { background: var(--korostus-tumma); }
+
+.fb-ala { padding: 20px 0 40px; border-top: 1px solid var(--viiva); font: 400 14px/1.4 var(--font-otsikko); color: var(--betoni); }
+
+/* Keltaisen määrä. Hillitty (oletus): keltainen vain viivoissa, valinnoissa ja fokuksessa. */
+.fb.hillitty .ps-nappi--ensisijainen { background: var(--tussi); border-color: var(--tussi); color: var(--paperi); }
+.fb.hillitty .ps-nappi--ensisijainen:hover { background: var(--tussi-2); color: var(--korostus); }
+.fb.hillitty .fb-mittanauha { display: none; }
+.fb-mittanauha { height: 10px; }
